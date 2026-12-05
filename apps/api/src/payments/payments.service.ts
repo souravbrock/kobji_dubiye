@@ -4,7 +4,7 @@ import {
   Injectable,
   NotFoundException,
 } from '@nestjs/common';
-import { OrderStatus, PaymentStatus, PayoutType } from '@prisma/client';
+import { OrderStatus, PaymentStatus, PayoutType, SubscriptionStatus } from '@prisma/client';
 import { AdminPaymentDecisionInput, MarkPaymentPaidInput } from '@kobji/shared';
 import { AuditService } from '../audit/audit.service';
 import { EmailService } from '../notifications/email.service';
@@ -22,7 +22,9 @@ export class PaymentsService {
   ) {}
 
   async createOrderPayment(params: {
-    orderId: string;
+    orderId?: string;
+    dailySubscriptionId?: string;
+    partyEventId?: string;
     orderNumber: string;
     customerId: string;
     customerEmail: string;
@@ -42,7 +44,9 @@ export class PaymentsService {
 
     const payment = await this.prisma.payment.create({
       data: {
-        orderId: params.orderId,
+        orderId: params.orderId ?? null,
+        dailySubscriptionId: params.dailySubscriptionId ?? null,
+        partyEventId: params.partyEventId ?? null,
         customerId: params.customerId,
         amountPaise: params.amountPaise,
         currency: 'INR',
@@ -134,6 +138,12 @@ export class PaymentsService {
               changedById: adminId,
               reason: 'Payment verified by admin',
             },
+          });
+        }
+        if (payment.dailySubscriptionId) {
+          await tx.dailySubscription.update({
+            where: { id: payment.dailySubscriptionId },
+            data: { status: SubscriptionStatus.ACTIVE },
           });
         }
         return p;

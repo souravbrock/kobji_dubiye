@@ -2,6 +2,7 @@ import { Module } from '@nestjs/common';
 import { AdminModule } from './admin/admin.module';
 import { AuthModule } from './auth/auth.module';
 import { CatalogModule } from './catalog/catalog.module';
+import { DailyModule } from './daily/daily.module';
 import { DeliveryModule } from './delivery/delivery.module';
 import { DeliveryAgentsModule } from './delivery-agents/delivery-agents.module';
 import { HealthController } from './health/health.controller';
@@ -23,6 +24,7 @@ import { VendorsModule } from './vendors/vendors.module';
     OrdersModule,
     DeliveryAgentsModule,
     DeliveryModule,
+    DailyModule,
   ],
   controllers: [HealthController, StorageController],
   providers: [StorageService],
