@@ -3,6 +3,7 @@ export * from './schemas/adhoc';
 export * from './schemas/auth';
 export * from './schemas/catalog';
 export * from './schemas/health';
+export * from './schemas/order-management';
 export * from './schemas/pagination';
 export * from './schemas/service-zone';
 export * from './schemas/vendor';
