@@ -1,8 +1,10 @@
 import { Pressable, SafeAreaView, StyleSheet, Text, View } from 'react-native';
+import { useRouter } from 'expo-router';
 import { en } from '@kobji/shared';
 import { useAuth } from '../src/context/AuthContext';
 
 export default function AccountStatusScreen() {
+  const router = useRouter();
   const { user, logout, refreshUser } = useAuth();
 
   const statusText = (() => {
@@ -25,6 +27,15 @@ export default function AccountStatusScreen() {
         <Text style={styles.badge}>{user?.status ?? 'PENDING'}</Text>
         <Text style={styles.body}>{statusText}</Text>
         {user?.statusReason ? <Text style={styles.reason}>Reason: {user.statusReason}</Text> : null}
+
+        {user?.role === 'VENDOR' ? (
+          <Pressable
+            style={styles.secondaryButton}
+            onPress={() => router.push('/vendor-onboarding')}
+          >
+            <Text style={styles.secondaryText}>Complete / View Vendor Onboarding Details</Text>
+          </Pressable>
+        ) : null}
 
         <Pressable style={styles.secondaryButton} onPress={() => void refreshUser()}>
           <Text style={styles.secondaryText}>Refresh Status</Text>

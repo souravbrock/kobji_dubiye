@@ -2,8 +2,8 @@ import { createParamDecorator, ExecutionContext } from '@nestjs/common';
 import { AuthUserSummary } from '@kobji/shared';
 
 export const CurrentUser = createParamDecorator(
-  (_data: unknown, ctx: ExecutionContext): AuthUserSummary => {
+  (data: keyof AuthUserSummary | undefined, ctx: ExecutionContext) => {
     const request = ctx.switchToHttp().getRequest<{ user: AuthUserSummary }>();
-    return request.user;
+    return data ? request.user[data] : request.user;
   },
 );
