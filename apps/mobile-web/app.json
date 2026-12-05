@@ -1,0 +1,19 @@
+{
+  "expo": {
+    "name": "Kobji Dubiye",
+    "slug": "kobji-dubiye",
+    "version": "0.1.0",
+    "scheme": "kobjidubiye",
+    "orientation": "portrait",
+    "userInterfaceStyle": "light",
+    "platforms": ["android", "web"],
+    "plugins": ["expo-router"],
+    "android": {
+      "package": "com.kobjidubiye.app"
+    },
+    "web": {
+      "bundler": "metro",
+      "output": "single"
+    }
+  }
+}

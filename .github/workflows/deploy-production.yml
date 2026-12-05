@@ -1,0 +1,48 @@
+name: Deploy Production
+
+on:
+  push:
+    tags:
+      - 'v*.*.*'
+
+jobs:
+  deploy-production:
+    name: Deploy to Production
+    runs-on: ubuntu-latest
+    environment: production
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup pnpm
+        uses: pnpm/action-setup@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: 'pnpm'
+
+      - name: Install dependencies
+        run: pnpm install --frozen-lockfile
+
+      - name: Build packages and API
+        run: |
+          pnpm --filter @kobji/shared build
+          pnpm --filter @kobji/api build
+
+      - name: Run production verification tests
+        run: pnpm test
+
+      - name: Deploy API & Web to Production
+        env:
+          PRODUCTION_DEPLOY_WEBHOOK: ${{ secrets.PRODUCTION_DEPLOY_WEBHOOK }}
+          PRODUCTION_DATABASE_URL: ${{ secrets.PRODUCTION_DATABASE_URL }}
+          EXPO_TOKEN: ${{ secrets.EXPO_TOKEN }}
+        run: |
+          if [ -z "$PRODUCTION_DEPLOY_WEBHOOK" ]; then
+            echo "PRODUCTION_DEPLOY_WEBHOOK secret is not configured yet. Skipping remote deploy step."
+            exit 0
+          fi
+          curl -fsSL -X POST "$PRODUCTION_DEPLOY_WEBHOOK"
