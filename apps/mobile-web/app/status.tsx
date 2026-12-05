@@ -37,6 +37,15 @@ export default function AccountStatusScreen() {
           </Pressable>
         ) : null}
 
+        {user?.role === 'DELIVERY_AGENT' ? (
+          <Pressable
+            style={styles.secondaryButton}
+            onPress={() => router.push('/agent-onboarding')}
+          >
+            <Text style={styles.secondaryText}>Complete / View Agent Onboarding Details</Text>
+          </Pressable>
+        ) : null}
+
         <Pressable style={styles.secondaryButton} onPress={() => void refreshUser()}>
           <Text style={styles.secondaryText}>Refresh Status</Text>
         </Pressable>

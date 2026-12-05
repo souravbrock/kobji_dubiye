@@ -2,6 +2,7 @@ export * from './constants';
 export * from './schemas/adhoc';
 export * from './schemas/auth';
 export * from './schemas/catalog';
+export * from './schemas/delivery-agent';
 export * from './schemas/health';
 export * from './schemas/order-management';
 export * from './schemas/pagination';

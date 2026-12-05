@@ -22,7 +22,11 @@ function AuthRouteGate() {
 
     const target = getHomeRouteForUser(user);
     if (user.status !== 'APPROVED') {
-      if (rootSegment !== 'status' && rootSegment !== 'vendor-onboarding') {
+      if (
+        rootSegment !== 'status' &&
+        rootSegment !== 'vendor-onboarding' &&
+        rootSegment !== 'agent-onboarding'
+      ) {
         router.replace('/status');
       }
       return;

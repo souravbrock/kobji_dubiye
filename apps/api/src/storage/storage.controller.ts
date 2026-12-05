@@ -1,4 +1,4 @@
-import { Body, Controller, Post, UseGuards } from '@nestjs/common';
+import { Body, Controller, Get, Post, Query, UseGuards } from '@nestjs/common';
 import { ApiBearerAuth, ApiOperation, ApiTags } from '@nestjs/swagger';
 import { z } from 'zod';
 import { JwtAuthGuard } from '../auth/guards/jwt-auth.guard';
@@ -19,11 +19,21 @@ export class StorageController {
   @Post('upload-document')
   @UseGuards(JwtAuthGuard)
   @ApiBearerAuth()
-  @ApiOperation({ summary: 'Register/upload a document to S3-compatible storage' })
+  @ApiOperation({ summary: 'Register/upload a private document to S3-compatible storage' })
   uploadDocument(
     @Body(new ZodValidationPipe(uploadSchema))
     body: z.infer<typeof uploadSchema>,
   ) {
     return this.storageService.uploadDocument(body);
+  }
+
+  @Get('signed-access')
+  @ApiOperation({ summary: 'Verify signed expiring document access link' })
+  verifySignedAccess(
+    @Query('key') key: string,
+    @Query('expires') expires: string,
+    @Query('sig') sig: string,
+  ) {
+    return this.storageService.verifySignedAccess(key ?? '', expires ?? '0', sig ?? '');
   }
 }
