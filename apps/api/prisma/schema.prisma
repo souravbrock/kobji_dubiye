@@ -324,7 +324,7 @@ model SystemConfig {
   businessUpiId            String
   platformMarginPercent    Float    @default(10)
   dailyDeliveryFeePaise    Int      @default(1500)
-  adhocDeliveryFeePaise    Int      @default(2500)
+  adhocDeliveryFeePaise    Int      @default(2000)
   dailyCutoffHours         Int      @default(24)
   partyLockDays            Int      @default(7)
   partyBiddingWindowHours  Int      @default(48)

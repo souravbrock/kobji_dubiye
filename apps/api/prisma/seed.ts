@@ -52,7 +52,7 @@ export async function runSeed(client: PrismaClient = prisma): Promise<void> {
       businessUpiId: 'kobjidubiye@upi',
       platformMarginPercent: 10,
       dailyDeliveryFeePaise: 1500,
-      adhocDeliveryFeePaise: 2500,
+      adhocDeliveryFeePaise: 2000,
       dailyCutoffHours: 24,
       partyLockDays: 7,
       partyBiddingWindowHours: 48,
