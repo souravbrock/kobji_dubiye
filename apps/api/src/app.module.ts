@@ -12,6 +12,7 @@ import { PaymentsModule } from './payments/payments.module';
 import { PrismaModule } from './prisma/prisma.module';
 import { StorageController } from './storage/storage.controller';
 import { StorageService } from './storage/storage.service';
+import { TicketsModule } from './tickets/tickets.module';
 import { VendorsModule } from './vendors/vendors.module';
 
 @Module({
@@ -27,6 +28,7 @@ import { VendorsModule } from './vendors/vendors.module';
     DeliveryModule,
     DailyModule,
     PartyModule,
+    TicketsModule,
   ],
   controllers: [HealthController, StorageController],
   providers: [StorageService],

@@ -10,5 +10,6 @@ export * from './schemas/order-management';
 export * from './schemas/pagination';
 export * from './schemas/party';
 export * from './schemas/service-zone';
+export * from './schemas/tickets';
 export * from './schemas/vendor';
 export * from './i18n/en';

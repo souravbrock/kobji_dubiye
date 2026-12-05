@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react';
 import { StyleSheet, Text, View } from 'react-native';
+import { SupportTicketsPanel } from '../../src/components/SupportTicketsPanel';
 import {
   AppModal,
   Button,
@@ -125,6 +126,8 @@ export default function CustomerOrdersProfileScreen() {
           </View>
         ) : null}
       </AppModal>
+
+      <SupportTicketsPanel />
     </View>
   );
 }
