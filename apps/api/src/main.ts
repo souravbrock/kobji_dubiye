@@ -9,6 +9,11 @@ import { LoggingInterceptor } from './common/interceptors/logging.interceptor';
 async function bootstrap(): Promise<void> {
   const app = await NestFactory.create(AppModule);
 
+  const apiPrefix = process.env.API_GLOBAL_PREFIX?.replace(/^\/+|\/+$/g, '');
+  if (apiPrefix) {
+    app.setGlobalPrefix(apiPrefix);
+  }
+
   app.enableCors({
     origin: process.env.CORS_ORIGIN?.split(',') ?? true,
     credentials: true,
@@ -33,7 +38,7 @@ async function bootstrap(): Promise<void> {
     .addBearerAuth()
     .build();
   const document = SwaggerModule.createDocument(app, swaggerConfig);
-  SwaggerModule.setup('docs', app, document);
+  SwaggerModule.setup(apiPrefix ? `${apiPrefix}/docs` : 'docs', app, document);
 
   const port = Number(process.env.API_PORT ?? process.env.PORT ?? 3001);
   await app.listen(port, '0.0.0.0');

@@ -3,7 +3,7 @@ generator client {
 }
 
 datasource db {
-  provider = "postgresql"
+  provider = "mysql"
   url      = env("DATABASE_URL")
 }
 
@@ -196,7 +196,7 @@ enum ChangeRequestTarget {
 // ==========================================
 
 model User {
-  id              String        @id @default(uuid()) @db.Uuid
+  id              String        @id @default(uuid())
   fullName        String
   email           String        @unique
   phone           String        @unique
@@ -236,8 +236,8 @@ model User {
 }
 
 model OtpToken {
-  id          String     @id @default(uuid()) @db.Uuid
-  userId      String?    @db.Uuid
+  id          String     @id @default(uuid())
+  userId      String?   
   email       String
   purpose     OtpPurpose
   codeHash    String
@@ -254,8 +254,8 @@ model OtpToken {
 }
 
 model RefreshToken {
-  id        String    @id @default(uuid()) @db.Uuid
-  userId    String    @db.Uuid
+  id        String    @id @default(uuid())
+  userId    String   
   tokenHash String    @unique
   expiresAt DateTime
   revokedAt DateTime?
@@ -267,7 +267,7 @@ model RefreshToken {
 }
 
 model ServiceZone {
-  id             String          @id @default(uuid()) @db.Uuid
+  id             String          @id @default(uuid())
   name           String          @unique
   type           ServiceZoneType @default(RADIUS)
   centerLat      Float
@@ -288,9 +288,9 @@ model ServiceZone {
 }
 
 model Address {
-  id            String   @id @default(uuid()) @db.Uuid
-  userId        String   @db.Uuid
-  serviceZoneId String   @db.Uuid
+  id            String   @id @default(uuid())
+  userId        String  
+  serviceZoneId String  
   label         String
   line1         String
   line2         String?
@@ -335,8 +335,8 @@ model SystemConfig {
 }
 
 model DeliveryFeeRule {
-  id            String              @id @default(uuid()) @db.Uuid
-  serviceZoneId String              @db.Uuid
+  id            String              @id @default(uuid())
+  serviceZoneId String             
   orderType     OrderType
   pricingType   DeliveryPricingType
   flatFeePaise  Int?
@@ -359,15 +359,15 @@ model DeliveryFeeRule {
 // ==========================================
 
 model Vendor {
-  id                    String        @id @default(uuid()) @db.Uuid
-  userId                String        @unique @db.Uuid
-  serviceZoneId         String        @db.Uuid
+  id                    String        @id @default(uuid())
+  userId                String        @unique
+  serviceZoneId         String       
   businessName          String
   isBusiness            Boolean       @default(false)
   govtIdName            String
   contactPhone          String
   contactEmail          String
-  pickupAddressId       String        @db.Uuid
+  pickupAddressId       String       
   fssaiNumber           String
   fssaiCertificateUrl   String?
   authorizedPersonName  String?
@@ -399,8 +399,8 @@ model Vendor {
 }
 
 model VendorDocument {
-  id              String         @id @default(uuid()) @db.Uuid
-  vendorId        String         @db.Uuid
+  id              String         @id @default(uuid())
+  vendorId        String        
   docType         String
   fileUrl         String
   status          DocumentStatus @default(PENDING)
@@ -415,7 +415,7 @@ model VendorDocument {
 }
 
 model CatalogCategory {
-  id          String          @id @default(uuid()) @db.Uuid
+  id          String          @id @default(uuid())
   name        String
   slug        String          @unique
   mealType    MealType?
@@ -429,8 +429,8 @@ model CatalogCategory {
 }
 
 model CatalogDish {
-  id          String      @id @default(uuid()) @db.Uuid
-  categoryId  String      @db.Uuid
+  id          String      @id @default(uuid())
+  categoryId  String     
   name        String
   description String?
   dietaryType DietaryType
@@ -449,8 +449,8 @@ model CatalogDish {
 }
 
 model Menu {
-  id                  String         @id @default(uuid()) @db.Uuid
-  vendorId            String         @db.Uuid
+  id                  String         @id @default(uuid())
+  vendorId            String        
   label               String?
   mealType            MealType
   vendorPricePaise    Int
@@ -470,9 +470,9 @@ model Menu {
 }
 
 model MenuItem {
-  id            String          @id @default(uuid()) @db.Uuid
-  menuId        String          @db.Uuid
-  catalogDishId String          @db.Uuid
+  id            String          @id @default(uuid())
+  menuId        String         
+  catalogDishId String         
   sectionType   MenuSectionType @default(GENERAL)
   quantityNote  String?
   createdAt     DateTime        @default(now())
@@ -484,8 +484,8 @@ model MenuItem {
 }
 
 model Thali {
-  id               String         @id @default(uuid()) @db.Uuid
-  vendorId         String         @db.Uuid
+  id               String         @id @default(uuid())
+  vendorId         String        
   name             String
   description      String?
   photoUrl         String?
@@ -506,10 +506,10 @@ model Thali {
 }
 
 model DailyAvailability {
-  id           String   @id @default(uuid()) @db.Uuid
-  vendorId     String   @db.Uuid
-  thaliId      String?  @db.Uuid
-  menuId       String?  @db.Uuid
+  id           String   @id @default(uuid())
+  vendorId     String  
+  thaliId      String? 
+  menuId       String? 
   date         DateTime @db.Date
   availableQty Int
   reservedQty  Int      @default(0)
@@ -530,8 +530,8 @@ model DailyAvailability {
 // ==========================================
 
 model Cart {
-  id         String   @id @default(uuid()) @db.Uuid
-  customerId String   @unique @db.Uuid
+  id         String   @id @default(uuid())
+  customerId String   @unique
   updatedAt  DateTime @updatedAt
 
   customer User       @relation(fields: [customerId], references: [id], onDelete: Cascade)
@@ -539,9 +539,9 @@ model Cart {
 }
 
 model CartItem {
-  id        String   @id @default(uuid()) @db.Uuid
-  cartId    String   @db.Uuid
-  thaliId   String   @db.Uuid
+  id        String   @id @default(uuid())
+  cartId    String  
+  thaliId   String  
   quantity  Int      @default(1)
   createdAt DateTime @default(now())
   updatedAt DateTime @updatedAt
@@ -553,13 +553,13 @@ model CartItem {
 }
 
 model Order {
-  id                    String      @id @default(uuid()) @db.Uuid
+  id                    String      @id @default(uuid())
   orderNumber           String      @unique
   orderType             OrderType
-  customerId            String      @db.Uuid
-  vendorId              String?     @db.Uuid
-  serviceZoneId         String      @db.Uuid
-  deliveryAddressId     String      @db.Uuid
+  customerId            String     
+  vendorId              String?    
+  serviceZoneId         String     
+  deliveryAddressId     String     
   status                OrderStatus @default(AWAITING_PAYMENT)
   vendorSubtotalPaise   Int
   platformMarginPercent Float
@@ -589,11 +589,11 @@ model Order {
 }
 
 model OrderItem {
-  id                     String  @id @default(uuid()) @db.Uuid
-  orderId                String  @db.Uuid
-  thaliId                String? @db.Uuid
-  menuId                 String? @db.Uuid
-  catalogDishId          String? @db.Uuid
+  id                     String  @id @default(uuid())
+  orderId                String 
+  thaliId                String?
+  menuId                 String?
+  catalogDishId          String?
   name                   String
   quantity               Int     @default(1)
   vendorUnitPricePaise   Int
@@ -609,11 +609,11 @@ model OrderItem {
 }
 
 model OrderStatusHistory {
-  id          String       @id @default(uuid()) @db.Uuid
-  orderId     String       @db.Uuid
+  id          String       @id @default(uuid())
+  orderId     String      
   fromStatus  OrderStatus?
   toStatus    OrderStatus
-  changedById String       @db.Uuid
+  changedById String      
   isReversal  Boolean      @default(false)
   reason      String?
   createdAt   DateTime     @default(now())
@@ -629,10 +629,10 @@ model OrderStatusHistory {
 // ==========================================
 
 model DailySubscription {
-  id                      String             @id @default(uuid()) @db.Uuid
-  customerId              String             @db.Uuid
-  serviceZoneId           String             @db.Uuid
-  deliveryAddressId       String             @db.Uuid
+  id                      String             @id @default(uuid())
+  customerId              String            
+  serviceZoneId           String            
+  deliveryAddressId       String            
   month                   Int
   year                    Int
   status                  SubscriptionStatus @default(AWAITING_PAYMENT)
@@ -655,19 +655,19 @@ model DailySubscription {
 }
 
 model DailyPlan {
-  id                 String    @id @default(uuid()) @db.Uuid
-  subscriptionId     String    @db.Uuid
+  id                 String    @id @default(uuid())
+  subscriptionId     String   
   date               DateTime  @db.Date
   mealType           MealType
-  vendorId           String?   @db.Uuid
-  menuId             String?   @db.Uuid
+  vendorId           String?  
+  menuId             String?  
   isSkipped          Boolean   @default(false)
   isNotRequired      Boolean   @default(false)
   cutoffAt           DateTime
   vendorPricePaise   Int       @default(0)
   customerPricePaise Int       @default(0)
   deliveryFeePaise   Int       @default(0)
-  generatedOrderId   String?   @unique @db.Uuid
+  generatedOrderId   String?   @unique
   createdAt          DateTime  @default(now())
   updatedAt          DateTime  @updatedAt
 
@@ -682,8 +682,8 @@ model DailyPlan {
 }
 
 model DailySelection {
-  id          String      @id @default(uuid()) @db.Uuid
-  dailyPlanId String      @db.Uuid
+  id          String      @id @default(uuid())
+  dailyPlanId String     
   dietaryType DietaryType
   createdAt   DateTime    @default(now())
 
@@ -697,10 +697,10 @@ model DailySelection {
 // ==========================================
 
 model PartyEvent {
-  id                 String             @id @default(uuid()) @db.Uuid
-  customerId         String             @db.Uuid
-  serviceZoneId      String             @db.Uuid
-  deliveryAddressId  String             @db.Uuid
+  id                 String             @id @default(uuid())
+  customerId         String            
+  serviceZoneId      String            
+  deliveryAddressId  String            
   eventName          String
   eventAt            DateTime
   guestCount         Int
@@ -717,9 +717,9 @@ model PartyEvent {
   biddingClosesAt    DateTime
   minPerGuestPaise   Int?
   maxPerGuestPaise   Int?
-  winningBidId       String?            @db.Uuid
+  winningBidId       String?           
   paymentDueAt       DateTime?
-  generatedOrderId   String?            @unique @db.Uuid
+  generatedOrderId   String?            @unique
   createdAt          DateTime           @default(now())
   updatedAt          DateTime           @updatedAt
 
@@ -735,10 +735,10 @@ model PartyEvent {
 }
 
 model PartyItem {
-  id            String          @id @default(uuid()) @db.Uuid
-  partyEventId  String          @db.Uuid
+  id            String          @id @default(uuid())
+  partyEventId  String         
   sectionType   MenuSectionType
-  catalogDishId String          @db.Uuid
+  catalogDishId String         
   createdAt     DateTime        @default(now())
 
   partyEvent  PartyEvent  @relation(fields: [partyEventId], references: [id], onDelete: Cascade)
@@ -748,9 +748,9 @@ model PartyItem {
 }
 
 model PartyBid {
-  id                  String    @id @default(uuid()) @db.Uuid
-  partyEventId        String    @db.Uuid
-  vendorId            String    @db.Uuid
+  id                  String    @id @default(uuid())
+  partyEventId        String   
+  vendorId            String   
   perGuestVendorPaise Int
   status              BidStatus @default(ACTIVE)
   createdAt           DateTime  @default(now())
@@ -768,11 +768,11 @@ model PartyBid {
 // ==========================================
 
 model Payment {
-  id                  String        @id @default(uuid()) @db.Uuid
-  orderId             String?       @db.Uuid
-  dailySubscriptionId String?       @db.Uuid
-  partyEventId        String?       @db.Uuid
-  customerId          String        @db.Uuid
+  id                  String        @id @default(uuid())
+  orderId             String?      
+  dailySubscriptionId String?      
+  partyEventId        String?      
+  customerId          String       
   amountPaise         Int
   currency            String        @default("INR")
   payeeUpiId          String
@@ -783,7 +783,7 @@ model Payment {
   provider            String        @default("UPI_QR_MANUAL")
   markedPaidAt        DateTime?
   verifiedAt          DateTime?
-  verifiedById        String?       @db.Uuid
+  verifiedById        String?      
   rejectionReason     String?
   expiresAt           DateTime?
   createdAt           DateTime      @default(now())
@@ -801,14 +801,14 @@ model Payment {
 }
 
 model PaymentRecord {
-  id              String     @id @default(uuid()) @db.Uuid
-  paymentId       String?    @db.Uuid
+  id              String     @id @default(uuid())
+  paymentId       String?   
   payoutType      PayoutType
-  recipientUserId String     @db.Uuid
+  recipientUserId String    
   amountPaise     Int
   referenceNumber String?
   notes           String?
-  recordedById    String     @db.Uuid
+  recordedById    String    
   createdAt       DateTime   @default(now())
 
   payment       Payment?       @relation(fields: [paymentId], references: [id])
@@ -824,13 +824,13 @@ model PaymentRecord {
 // ==========================================
 
 model DeliveryAgent {
-  id                       String              @id @default(uuid()) @db.Uuid
-  userId                   String              @unique @db.Uuid
-  serviceZoneId            String              @db.Uuid
+  id                       String              @id @default(uuid())
+  userId                   String              @unique
+  serviceZoneId            String             
   govtIdName               String
   phone                    String
   email                    String
-  homeAddressId            String              @db.Uuid
+  homeAddressId            String             
   profilePhotoUrl          String?
   govtIdUrl                String?
   drivingLicenceNumber     String
@@ -863,8 +863,8 @@ model DeliveryAgent {
 }
 
 model AgentDocument {
-  id              String         @id @default(uuid()) @db.Uuid
-  agentId         String         @db.Uuid
+  id              String         @id @default(uuid())
+  agentId         String        
   docType         String
   fileUrl         String
   status          DocumentStatus @default(PENDING)
@@ -879,8 +879,8 @@ model AgentDocument {
 }
 
 model AgentVehicle {
-  id                   String        @id @default(uuid()) @db.Uuid
-  agentId              String        @db.Uuid
+  id                   String        @id @default(uuid())
+  agentId              String       
   vehicleType          TransportMode
   registrationNumber   String
   rcDocumentUrl        String?
@@ -896,10 +896,10 @@ model AgentVehicle {
 }
 
 model DeliveryAssignment {
-  id                  String                   @id @default(uuid()) @db.Uuid
-  orderId             String                   @unique @db.Uuid
-  agentId             String                   @db.Uuid
-  assignedById        String?                  @db.Uuid
+  id                  String                   @id @default(uuid())
+  orderId             String                   @unique
+  agentId             String                  
+  assignedById        String?                 
   isAutoDispatched    Boolean                  @default(false)
   status              DeliveryAssignmentStatus @default(OFFERED)
   offerExpiresAt      DateTime
@@ -928,8 +928,8 @@ model DeliveryAssignment {
 }
 
 model DeliveryVerificationCode {
-  id           String               @id @default(uuid()) @db.Uuid
-  assignmentId String               @db.Uuid
+  id           String               @id @default(uuid())
+  assignmentId String              
   codeType     VerificationCodeType
   codeHash     String
   expiresAt    DateTime
@@ -942,9 +942,9 @@ model DeliveryVerificationCode {
 }
 
 model AgentLocationPing {
-  id             String   @id @default(uuid()) @db.Uuid
-  agentId        String   @db.Uuid
-  assignmentId   String?  @db.Uuid
+  id             String   @id @default(uuid())
+  agentId        String  
+  assignmentId   String? 
   latitude       Float
   longitude      Float
   accuracyMeters Float?
@@ -959,15 +959,15 @@ model AgentLocationPing {
 }
 
 model AgentEarning {
-  id               String       @id @default(uuid()) @db.Uuid
-  agentId          String       @db.Uuid
-  assignmentId     String       @unique @db.Uuid
+  id               String       @id @default(uuid())
+  agentId          String      
+  assignmentId     String       @unique
   baseFeePaise     Int
   distanceFeePaise Int
   totalPaise       Int
   payoutStatus     PayoutStatus @default(PENDING)
   paidAt           DateTime?
-  paymentRecordId  String?      @db.Uuid
+  paymentRecordId  String?     
   createdAt        DateTime     @default(now())
 
   agent         DeliveryAgent      @relation(fields: [agentId], references: [id])
@@ -982,14 +982,14 @@ model AgentEarning {
 // ==========================================
 
 model Ticket {
-  id           String       @id @default(uuid()) @db.Uuid
+  id           String       @id @default(uuid())
   ticketNumber String       @unique
-  createdById  String       @db.Uuid
-  orderId      String?      @db.Uuid
+  createdById  String      
+  orderId      String?     
   subject      String
   category     String
   status       TicketStatus @default(YET_TO_RESOLVE)
-  assignedToId String?      @db.Uuid
+  assignedToId String?     
   resolvedAt   DateTime?
   createdAt    DateTime     @default(now())
   updatedAt    DateTime     @updatedAt
@@ -1003,9 +1003,9 @@ model Ticket {
 }
 
 model TicketMessage {
-  id            String   @id @default(uuid()) @db.Uuid
-  ticketId      String   @db.Uuid
-  senderId      String   @db.Uuid
+  id            String   @id @default(uuid())
+  ticketId      String  
+  senderId      String  
   message       String
   attachmentUrl String?
   createdAt     DateTime @default(now())
@@ -1017,8 +1017,8 @@ model TicketMessage {
 }
 
 model Notification {
-  id        String              @id @default(uuid()) @db.Uuid
-  userId    String              @db.Uuid
+  id        String              @id @default(uuid())
+  userId    String             
   channel   NotificationChannel
   title     String
   body      String
@@ -1032,8 +1032,8 @@ model Notification {
 }
 
 model AuditLog {
-  id         String   @id @default(uuid()) @db.Uuid
-  actorId    String?  @db.Uuid
+  id         String   @id @default(uuid())
+  actorId    String? 
   action     String
   entityType String
   entityId   String
@@ -1050,13 +1050,13 @@ model AuditLog {
 }
 
 model ChangeRequest {
-  id               String              @id @default(uuid()) @db.Uuid
-  requesterId      String              @db.Uuid
+  id               String              @id @default(uuid())
+  requesterId      String             
   targetType       ChangeRequestTarget
-  targetId         String              @db.Uuid
+  targetId         String             
   requestedChanges Json
   status           ApprovalStatus      @default(PENDING)
-  reviewedById     String?             @db.Uuid
+  reviewedById     String?            
   reviewNote       String?
   reviewedAt       DateTime?
   createdAt        DateTime            @default(now())

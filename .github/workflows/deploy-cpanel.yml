@@ -1,0 +1,84 @@
+name: Deploy to DomainAdda cPanel
+
+on:
+  push:
+    branches:
+      - main
+  workflow_dispatch:
+
+jobs:
+  build-and-deploy:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup pnpm
+        uses: pnpm/action-setup@v4
+        with:
+          version: 9
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: 'pnpm'
+
+      - name: Install dependencies
+        run: pnpm install --frozen-lockfile
+
+      - name: Build shared package and API
+        env:
+          DATABASE_URL: mysql://placeholder:placeholder@localhost:3306/placeholder
+        run: |
+          pnpm --filter @kobji/shared build
+          pnpm --filter @kobji/api prisma:generate
+          pnpm --filter @kobji/api build
+
+      - name: Build Expo web bundle
+        env:
+          EXPO_PUBLIC_API_URL: https://kobjidubiye.reddevils.co.in/api
+        run: pnpm --filter @kobji/mobile-web build
+
+      - name: Package deployment artifacts
+        run: |
+          mkdir -p deploy_bundle/api deploy_bundle/web
+          cp -r apps/mobile-web/dist/* deploy_bundle/web/
+          cp -r apps/api/dist deploy_bundle/api/
+          cp -r apps/api/prisma deploy_bundle/api/
+          cp apps/api/package.json deploy_bundle/api/
+          mkdir -p deploy_bundle/api/node_modules/@kobji/shared
+          cp -r packages/shared/dist deploy_bundle/api/node_modules/@kobji/shared/
+          cp packages/shared/package.json deploy_bundle/api/node_modules/@kobji/shared/
+
+      - name: Upload web and API bundles to cPanel
+        uses: easingthemes/ssh-deploy@v5.1.0
+        with:
+          SSH_PRIVATE_KEY: ${{ secrets.CPANEL_SSH_KEY }}
+          REMOTE_HOST: ${{ secrets.CPANEL_SSH_HOST }}
+          REMOTE_USER: ${{ secrets.CPANEL_SSH_USER }}
+          SOURCE: deploy_bundle/web/
+          TARGET: /home/reddevil/public_html/kobjidubiye/
+          ARGS: -avz --exclude='.htaccess' --exclude='.well-known'
+
+      - name: Upload API bundle and restart Passenger
+        uses: appleboy/ssh-action@v1.0.3
+        with:
+          host: ${{ secrets.CPANEL_SSH_HOST }}
+          username: ${{ secrets.CPANEL_SSH_USER }}
+          key: ${{ secrets.CPANEL_SSH_KEY }}
+          script: |
+            set -e
+            cd /home/reddevil/kobjidubiye-repo
+            git fetch origin main
+            git reset --hard origin/main
+            source /home/reddevil/nodevenv/kobjidubiye-api/22/bin/activate
+            set -a
+            source /home/reddevil/.kobji_secrets.env
+            set +a
+            pnpm --filter @kobji/shared build
+            pnpm --filter @kobji/api prisma:generate
+            pnpm --filter @kobji/api exec prisma db push --skip-generate
+            pnpm --filter @kobji/api build
+            cloudlinux-selector restart --json --interpreter nodejs --app-root kobjidubiye-api
