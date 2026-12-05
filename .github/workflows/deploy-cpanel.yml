@@ -17,7 +17,7 @@ jobs:
       - name: Setup pnpm
         uses: pnpm/action-setup@v4
         with:
-          version: 9
+          version: 10
 
       - name: Setup Node.js
         uses: actions/setup-node@v4
@@ -41,28 +41,57 @@ jobs:
           EXPO_PUBLIC_API_URL: https://kobjidubiye.reddevils.co.in/api
         run: pnpm --filter @kobji/mobile-web build
 
-      - name: Package deployment artifacts
+      - name: Package API deployment bundle
         run: |
-          mkdir -p deploy_bundle/api deploy_bundle/web
-          cp -r apps/mobile-web/dist/* deploy_bundle/web/
-          cp -r apps/api/dist deploy_bundle/api/
-          cp -r apps/api/prisma deploy_bundle/api/
-          cp apps/api/package.json deploy_bundle/api/
-          mkdir -p deploy_bundle/api/node_modules/@kobji/shared
-          cp -r packages/shared/dist deploy_bundle/api/node_modules/@kobji/shared/
-          cp packages/shared/package.json deploy_bundle/api/node_modules/@kobji/shared/
+          mkdir -p deploy_api/shared
+          cp -r apps/api/dist deploy_api/
+          cp -r apps/api/prisma deploy_api/
+          cp -r packages/shared/dist deploy_api/shared/
+          cp packages/shared/package.json deploy_api/shared/
+          node -e '
+            const pkg = require("./apps/api/package.json");
+            pkg.dependencies["@kobji/shared"] = "file:./shared";
+            pkg.dependencies["prisma"] = pkg.devDependencies["prisma"];
+            pkg.dependencies["tsx"] = pkg.devDependencies["tsx"];
+            delete pkg.devDependencies;
+            require("fs").writeFileSync("deploy_api/package.json", JSON.stringify(pkg, null, 2));
+          '
+          cat > deploy_api/index.js << 'EOF'
+          const fs = require('fs');
+          const path = require('path');
+          const envPath = path.join(process.env.HOME || '/home/reddevil', '.kobji_secrets.env');
+          if (fs.existsSync(envPath)) {
+            for (const line of fs.readFileSync(envPath, 'utf8').split(/\r?\n/)) {
+              const m = line.match(/^([A-Z0-9_]+)="?(.*?)"?$/);
+              if (m && !process.env[m[1]]) process.env[m[1]] = m[2];
+            }
+          }
+          process.env.API_GLOBAL_PREFIX = process.env.API_GLOBAL_PREFIX || 'api';
+          process.env.NODE_ENV = process.env.NODE_ENV || 'production';
+          require('./dist/main.js');
+          EOF
 
-      - name: Upload web and API bundles to cPanel
+      - name: Upload web bundle to cPanel
         uses: easingthemes/ssh-deploy@v5.1.0
         with:
           SSH_PRIVATE_KEY: ${{ secrets.CPANEL_SSH_KEY }}
           REMOTE_HOST: ${{ secrets.CPANEL_SSH_HOST }}
           REMOTE_USER: ${{ secrets.CPANEL_SSH_USER }}
-          SOURCE: deploy_bundle/web/
+          SOURCE: apps/mobile-web/dist/
           TARGET: /home/reddevil/public_html/kobjidubiye/
           ARGS: -avz --exclude='.htaccess' --exclude='.well-known'
 
-      - name: Upload API bundle and restart Passenger
+      - name: Upload API bundle to cPanel
+        uses: easingthemes/ssh-deploy@v5.1.0
+        with:
+          SSH_PRIVATE_KEY: ${{ secrets.CPANEL_SSH_KEY }}
+          REMOTE_HOST: ${{ secrets.CPANEL_SSH_HOST }}
+          REMOTE_USER: ${{ secrets.CPANEL_SSH_USER }}
+          SOURCE: deploy_api/
+          TARGET: /home/reddevil/kobjidubiye-api/
+          ARGS: -avz --exclude='node_modules'
+
+      - name: Install production deps, push schema, and restart Passenger
         uses: appleboy/ssh-action@v1.0.3
         with:
           host: ${{ secrets.CPANEL_SSH_HOST }}
@@ -70,15 +99,12 @@ jobs:
           key: ${{ secrets.CPANEL_SSH_KEY }}
           script: |
             set -e
-            cd /home/reddevil/kobjidubiye-repo
-            git fetch origin main
-            git reset --hard origin/main
             source /home/reddevil/nodevenv/kobjidubiye-api/22/bin/activate
             set -a
             source /home/reddevil/.kobji_secrets.env
             set +a
-            pnpm --filter @kobji/shared build
-            pnpm --filter @kobji/api prisma:generate
-            pnpm --filter @kobji/api exec prisma db push --skip-generate
-            pnpm --filter @kobji/api build
+            cd /home/reddevil/kobjidubiye-api
+            npm install --omit=dev
+            npx prisma generate
+            npx prisma db push --skip-generate
             cloudlinux-selector restart --json --interpreter nodejs --app-root kobjidubiye-api
