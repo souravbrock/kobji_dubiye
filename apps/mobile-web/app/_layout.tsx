@@ -12,6 +12,11 @@ function AuthRouteGate() {
     if (isLoading) return;
     const rootSegment = segments[0];
     const inAuthGroup = rootSegment === '(auth)';
+    const isPublicLegal = rootSegment === 'legal';
+
+    if (isPublicLegal) {
+      return;
+    }
 
     if (!user) {
       if (!inAuthGroup) {

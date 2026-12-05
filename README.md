@@ -79,6 +79,10 @@ pnpm type-check
 pnpm test
 ```
 
-## GitHub Workflow & Branch Rules
+## Documentation
 
-See [`.github/BRANCH_RULES.md`](./.github/BRANCH_RULES.md) for branch conventions (`main`, `develop`, `feature/*`) and GitHub Actions deployment secrets (`STAGING_DEPLOY_WEBHOOK`, `PRODUCTION_DEPLOY_WEBHOOK`, `EXPO_TOKEN`, etc.).
+- [Database ER Diagram & Data Dictionary](./docs/DATABASE.md)
+- [Security, Data Privacy & Backup Strategy](./docs/SECURITY_AND_PRIVACY.md)
+- [Operations Runbook & Known Issues](./docs/RUNBOOK.md)
+- [Google Play Store Listing Checklist](./docs/PLAY_STORE_LISTING.md)
+- [Branching & Protection Rules](./.github/BRANCH_RULES.md)

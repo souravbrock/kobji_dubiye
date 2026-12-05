@@ -1,13 +1,33 @@
-import { Body, Controller, Get, Post, Query, UseGuards } from '@nestjs/common';
+import { BadRequestException, Body, Controller, Get, Post, Query, UseGuards } from '@nestjs/common';
 import { ApiBearerAuth, ApiOperation, ApiTags } from '@nestjs/swagger';
 import { z } from 'zod';
 import { JwtAuthGuard } from '../auth/guards/jwt-auth.guard';
 import { ZodValidationPipe } from '../common/pipes/zod-validation.pipe';
 import { StorageService } from './storage.service';
 
+const ALLOWED_UPLOAD_MIME_TYPES = new Set([
+  'application/pdf',
+  'image/jpeg',
+  'image/png',
+  'image/webp',
+]);
+
 const uploadSchema = z.object({
-  fileName: z.string().trim().min(1).max(200),
+  fileName: z
+    .string()
+    .trim()
+    .min(1)
+    .max(200)
+    .refine((name) => !name.includes('..') && !name.includes('/') && !name.includes('\\'), {
+      message: 'Invalid file name',
+    }),
   mimeType: z.string().trim().min(3).max(100),
+  sizeBytes: z.coerce
+    .number()
+    .int()
+    .min(1)
+    .max(10 * 1024 * 1024)
+    .optional(),
   folder: z.enum(['vendor-docs', 'agent-docs', 'menu-photos', 'tickets']).default('vendor-docs'),
 });
 
@@ -24,6 +44,11 @@ export class StorageController {
     @Body(new ZodValidationPipe(uploadSchema))
     body: z.infer<typeof uploadSchema>,
   ) {
+    if (!ALLOWED_UPLOAD_MIME_TYPES.has(body.mimeType.toLowerCase())) {
+      throw new BadRequestException(
+        'Unsupported file type. Allowed: PDF, JPEG, PNG, WEBP (max 10 MB).',
+      );
+    }
     return this.storageService.uploadDocument(body);
   }
 
