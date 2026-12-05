@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react';
 import { StyleSheet, Text, View } from 'react-native';
+import { NotificationCentre } from '../../src/components/NotificationCentre';
 import { SupportTicketsPanel } from '../../src/components/SupportTicketsPanel';
 import {
   AppModal,
@@ -127,6 +128,7 @@ export default function CustomerOrdersProfileScreen() {
         ) : null}
       </AppModal>
 
+      <NotificationCentre />
       <SupportTicketsPanel />
     </View>
   );
