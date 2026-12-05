@@ -7,6 +7,7 @@ import { DeliveryModule } from './delivery/delivery.module';
 import { DeliveryAgentsModule } from './delivery-agents/delivery-agents.module';
 import { HealthController } from './health/health.controller';
 import { OrdersModule } from './orders/orders.module';
+import { PartyModule } from './party/party.module';
 import { PaymentsModule } from './payments/payments.module';
 import { PrismaModule } from './prisma/prisma.module';
 import { StorageController } from './storage/storage.controller';
@@ -25,6 +26,7 @@ import { VendorsModule } from './vendors/vendors.module';
     DeliveryAgentsModule,
     DeliveryModule,
     DailyModule,
+    PartyModule,
   ],
   controllers: [HealthController, StorageController],
   providers: [StorageService],
