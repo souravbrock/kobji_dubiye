@@ -1,5 +1,6 @@
 import { useEffect } from 'react';
 import { Stack, useRouter, useSegments } from 'expo-router';
+import { ToastProvider } from '../src/components/ui';
 import { AuthProvider, getHomeRouteForUser, useAuth } from '../src/context/AuthContext';
 
 function AuthRouteGate() {
@@ -37,8 +38,10 @@ function AuthRouteGate() {
 
 export default function RootLayout() {
   return (
-    <AuthProvider>
-      <AuthRouteGate />
-    </AuthProvider>
+    <ToastProvider>
+      <AuthProvider>
+        <AuthRouteGate />
+      </AuthProvider>
+    </ToastProvider>
   );
 }

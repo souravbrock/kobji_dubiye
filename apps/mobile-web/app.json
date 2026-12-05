@@ -6,10 +6,20 @@
     "scheme": "kobjidubiye",
     "orientation": "portrait",
     "userInterfaceStyle": "light",
+    "icon": "./assets/icon.png",
+    "splash": {
+      "image": "./assets/splash-icon.png",
+      "resizeMode": "contain",
+      "backgroundColor": "#FFF8F1"
+    },
     "platforms": ["android", "web"],
     "plugins": ["expo-router"],
     "android": {
-      "package": "com.kobjidubiye.app"
+      "package": "com.kobjidubiye.app",
+      "adaptiveIcon": {
+        "foregroundImage": "./assets/adaptive-icon.png",
+        "backgroundColor": "#FFF8F1"
+      }
     },
     "web": {
       "bundler": "metro",

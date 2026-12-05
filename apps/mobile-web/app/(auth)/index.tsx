@@ -17,6 +17,7 @@ import {
   sendSignupOtpSchema,
 } from '@kobji/shared';
 import { useAuth } from '../../src/context/AuthContext';
+import { MapPicker, PickedLocation } from '../../src/components/MapPicker';
 import { loginWithPassword, sendSignupOtp } from '../../src/lib/auth-api';
 
 export default function AuthEntryScreen() {
@@ -38,6 +39,11 @@ export default function AuthEntryScreen() {
   const [postalCode, setPostalCode] = useState('700135');
   const [latitude, setLatitude] = useState('22.5744');
   const [longitude, setLongitude] = useState('88.4904');
+  const [pickedLocation, setPickedLocation] = useState<PickedLocation>({
+    latitude: 22.5744,
+    longitude: 88.4904,
+    formattedAddress: 'Shukhobrishti, Action Area III, New Town, Kolkata 700135',
+  });
 
   const [submitting, setSubmitting] = useState(false);
   const [error, setError] = useState<string | null>(null);
@@ -207,26 +213,17 @@ export default function AuthEntryScreen() {
                 </View>
               </View>
 
-              <View style={styles.row}>
-                <View style={styles.half}>
-                  <Text style={styles.label}>Latitude</Text>
-                  <TextInput
-                    style={styles.input}
-                    value={latitude}
-                    onChangeText={setLatitude}
-                    keyboardType="numeric"
-                  />
-                </View>
-                <View style={styles.half}>
-                  <Text style={styles.label}>Longitude</Text>
-                  <TextInput
-                    style={styles.input}
-                    value={longitude}
-                    onChangeText={setLongitude}
-                    keyboardType="numeric"
-                  />
-                </View>
-              </View>
+              <MapPicker
+                value={pickedLocation}
+                onChange={(loc) => {
+                  setPickedLocation(loc);
+                  setLatitude(String(loc.latitude));
+                  setLongitude(String(loc.longitude));
+                  if (!line1.trim()) {
+                    setLine1(loc.formattedAddress);
+                  }
+                }}
+              />
 
               <Pressable
                 style={[
