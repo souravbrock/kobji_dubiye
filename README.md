@@ -42,10 +42,13 @@ packages/
    - MinIO S3 API: `http://localhost:9000` (Console: `http://localhost:9001`, `minioadmin` / `minioadmin`)
    - Mailpit SMTP: `localhost:1025` (Web UI: `http://localhost:8025`)
 
-4. **Build the shared package**
+4. **Build shared package, generate Prisma Client, run migrations & seed**
 
    ```bash
    pnpm --filter @kobji/shared build
+   pnpm --filter @kobji/api prisma:generate
+   pnpm --filter @kobji/api prisma:deploy
+   pnpm --filter @kobji/api prisma:seed
    ```
 
 5. **Run the API and App**
@@ -56,7 +59,8 @@ packages/
    pnpm dev:api
    ```
 
-   Verify health check: `http://localhost:3001/health`
+   - Health check: `http://localhost:3001/health`
+   - OpenAPI / Swagger docs: `http://localhost:3001/docs`
 
    In terminal 2 (Expo Web / Android):
 

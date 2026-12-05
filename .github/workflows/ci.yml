@@ -31,8 +31,10 @@ jobs:
       - name: Install dependencies
         run: pnpm install --frozen-lockfile
 
-      - name: Build shared package
-        run: pnpm --filter @kobji/shared build
+      - name: Build shared package & generate Prisma client
+        run: |
+          pnpm --filter @kobji/shared build
+          pnpm --filter @kobji/api prisma:generate
 
       - name: Lint
         run: pnpm lint
