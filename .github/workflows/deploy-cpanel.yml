@@ -91,7 +91,7 @@ jobs:
           TARGET: /home/reddevil/kobjidubiye-api/
           ARGS: -avz --exclude='node_modules'
 
-      - name: Install production deps, push schema, and restart Passenger
+      - name: Install production deps and restart Passenger
         uses: appleboy/ssh-action@v1.0.3
         with:
           host: ${{ secrets.CPANEL_SSH_HOST }}
@@ -100,11 +100,16 @@ jobs:
           script: |
             set -e
             source /home/reddevil/nodevenv/kobjidubiye-api/22/bin/activate
+            export UV_THREADPOOL_SIZE=1
+            export NODE_OPTIONS="--v8-pool-size=1"
             set -a
             source /home/reddevil/.kobji_secrets.env
             set +a
             cd /home/reddevil/kobjidubiye-api
-            npm install --omit=dev
+            node -e 'const fs=require("fs"); const p=JSON.parse(fs.readFileSync("package.json")); if (p.dependencies && p.dependencies.tsx) { delete p.dependencies.tsx; fs.writeFileSync("package.json", JSON.stringify(p, null, 2)); }'
+            npm install --omit=dev --ignore-scripts
+            rm -rf /home/reddevil/nodevenv/kobjidubiye-api/22/lib/node_modules/@kobji/shared
+            mkdir -p /home/reddevil/nodevenv/kobjidubiye-api/22/lib/node_modules/@kobji
+            cp -r /home/reddevil/kobjidubiye-api/shared /home/reddevil/nodevenv/kobjidubiye-api/22/lib/node_modules/@kobji/shared
             npx prisma generate
-            npx prisma db push --skip-generate
             cloudlinux-selector restart --json --interpreter nodejs --app-root kobjidubiye-api
