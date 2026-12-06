@@ -50,7 +50,6 @@ jobs:
             const pkg = require("./apps/api/package.json");
             pkg.dependencies["@kobji/shared"] = "file:./shared";
             pkg.dependencies["prisma"] = pkg.devDependencies["prisma"];
-            pkg.dependencies["tsx"] = pkg.devDependencies["tsx"];
             delete pkg.devDependencies;
             require("fs").writeFileSync("deploy_api/package.json", JSON.stringify(pkg, null, 2));
           '
@@ -71,33 +70,22 @@ jobs:
           require('./dist/main.js');
           EOF
 
-      - name: Upload web bundle to cPanel
-        uses: easingthemes/ssh-deploy@v5.1.0
-        with:
-          SSH_PRIVATE_KEY: ${{ secrets.CPANEL_SSH_KEY }}
-          REMOTE_HOST: ${{ secrets.CPANEL_SSH_HOST }}
-          REMOTE_USER: ${{ secrets.CPANEL_SSH_USER }}
-          SOURCE: apps/mobile-web/dist/
-          TARGET: /home/reddevil/public_html/kobjidubiye/
-          ARGS: -avz --exclude='.htaccess' --exclude='.well-known'
+      - name: Deploy web and API bundles over SSH (tar stream)
+        env:
+          SSH_HOST: ${{ secrets.CPANEL_SSH_HOST }}
+          SSH_USER: ${{ secrets.CPANEL_SSH_USER }}
+          SSH_KEY: ${{ secrets.CPANEL_SSH_KEY }}
+        run: |
+          set -e
+          mkdir -p ~/.ssh
+          printf '%s\n' "$SSH_KEY" > ~/.ssh/cpanel_deploy_key
+          chmod 600 ~/.ssh/cpanel_deploy_key
+          SSH_OPTS="-i ~/.ssh/cpanel_deploy_key -o StrictHostKeyChecking=no -o BatchMode=yes"
 
-      - name: Upload API bundle to cPanel
-        uses: easingthemes/ssh-deploy@v5.1.0
-        with:
-          SSH_PRIVATE_KEY: ${{ secrets.CPANEL_SSH_KEY }}
-          REMOTE_HOST: ${{ secrets.CPANEL_SSH_HOST }}
-          REMOTE_USER: ${{ secrets.CPANEL_SSH_USER }}
-          SOURCE: deploy_api/
-          TARGET: /home/reddevil/kobjidubiye-api/
-          ARGS: -avz --exclude='node_modules'
+          tar -czf - -C apps/mobile-web/dist . | ssh $SSH_OPTS "$SSH_USER@$SSH_HOST" "tar -xzf - -C /home/$SSH_USER/public_html/kobjidubiye"
+          tar -czf - -C deploy_api . | ssh $SSH_OPTS "$SSH_USER@$SSH_HOST" "tar -xzf - -C /home/$SSH_USER/kobjidubiye-api"
 
-      - name: Install production deps and restart Passenger
-        uses: appleboy/ssh-action@v1.0.3
-        with:
-          host: ${{ secrets.CPANEL_SSH_HOST }}
-          username: ${{ secrets.CPANEL_SSH_USER }}
-          key: ${{ secrets.CPANEL_SSH_KEY }}
-          script: |
+          ssh $SSH_OPTS "$SSH_USER@$SSH_HOST" 'bash -s' << 'REMOTE_EOF'
             set -e
             source /home/reddevil/nodevenv/kobjidubiye-api/22/bin/activate
             export UV_THREADPOOL_SIZE=1
@@ -106,10 +94,11 @@ jobs:
             source /home/reddevil/.kobji_secrets.env
             set +a
             cd /home/reddevil/kobjidubiye-api
-            node -e 'const fs=require("fs"); const p=JSON.parse(fs.readFileSync("package.json")); if (p.dependencies && p.dependencies.tsx) { delete p.dependencies.tsx; fs.writeFileSync("package.json", JSON.stringify(p, null, 2)); }'
             npm install --omit=dev --ignore-scripts
             rm -rf /home/reddevil/nodevenv/kobjidubiye-api/22/lib/node_modules/@kobji/shared
             mkdir -p /home/reddevil/nodevenv/kobjidubiye-api/22/lib/node_modules/@kobji
             cp -r /home/reddevil/kobjidubiye-api/shared /home/reddevil/nodevenv/kobjidubiye-api/22/lib/node_modules/@kobji/shared
             npx prisma generate
             cloudlinux-selector restart --json --interpreter nodejs --app-root kobjidubiye-api
+          REMOTE_EOF
+          rm -f ~/.ssh/cpanel_deploy_key
