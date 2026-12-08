@@ -1,29 +1,29 @@
 export const colors = {
   // Brand
-  primary: '#A63A1E', // Terracotta Red (Clay Handi)
-  primaryDark: '#7F2912',
-  primaryLight: '#FDECE7',
-  secondary: '#D97706', // Turmeric Gold
-  secondaryLight: '#FEF3C7',
+  primary: '#D1381F', // Sindoor Red (Buttons, logo)
+  primaryDark: '#A82814',
+  primaryLight: '#FDECE9',
+  secondary: '#F2A900', // Haldi Gold (Highlights, badges)
+  secondaryLight: '#FEF4D6',
 
   // Surfaces
-  background: '#FFF8F1', // Warm Rice Cream
+  background: '#FFF8EC', // Cream (Backgrounds)
   surface: '#FFFFFF',
-  surfaceMuted: '#FAF4EE',
+  surfaceMuted: '#FDF3E3',
   border: '#EADFD5',
   borderStrong: '#D6C8BC',
 
   // Text
-  textPrimary: '#2B1B12',
-  textSecondary: '#5B463B',
-  textMuted: '#7A6559',
+  textPrimary: '#2A1D14', // Kajal (Text, dark mode)
+  textSecondary: '#6B5547', // Clay (Secondary text)
+  textMuted: '#6B5547', // Clay
   textInverse: '#FFFFFF',
 
   // Semantic
-  success: '#027A48',
-  successBg: '#ECFDF3',
-  warning: '#B54708',
-  warningBg: '#FEF0C7',
+  success: '#2F7D4B', // Banana-leaf Green (Success, vendor accent)
+  successBg: '#EAF5EE',
+  warning: '#9A6700',
+  warningBg: '#FEF4D6',
   danger: '#B42318',
   dangerBg: '#FEF3F2',
   info: '#175CD3',
@@ -48,8 +48,9 @@ export const radii = {
 
 export const typography = {
   fontFamily: {
-    sans: "'Noto Sans Bengali', 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif",
-    bengali: "'Noto Sans Bengali', system-ui, sans-serif",
+    heading: "'Baloo Da 2', 'Hind Siliguri', system-ui, -apple-system, sans-serif",
+    sans: "'Hind Siliguri', system-ui, -apple-system, sans-serif",
+    bengali: "'Hind Siliguri', system-ui, sans-serif",
   },
   size: {
     xs: 12,

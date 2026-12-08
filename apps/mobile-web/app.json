@@ -10,7 +10,7 @@
     "splash": {
       "image": "./assets/splash-icon.png",
       "resizeMode": "contain",
-      "backgroundColor": "#FFF8F1"
+      "backgroundColor": "#FFF8EC"
     },
     "platforms": ["android", "web"],
     "plugins": ["expo-router"],
@@ -18,12 +18,13 @@
       "package": "com.kobjidubiye.app",
       "adaptiveIcon": {
         "foregroundImage": "./assets/adaptive-icon.png",
-        "backgroundColor": "#FFF8F1"
+        "backgroundColor": "#FFF8EC"
       }
     },
     "web": {
       "bundler": "metro",
-      "output": "single"
+      "output": "single",
+      "favicon": "./public/favicon.svg"
     }
   }
 }

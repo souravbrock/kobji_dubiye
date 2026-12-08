@@ -62,7 +62,7 @@ export default function HomeScreen() {
 const styles = StyleSheet.create({
   container: {
     flex: 1,
-    backgroundColor: '#FFF8F1',
+    backgroundColor: '#FFF8EC',
     alignItems: 'center',
     justifyContent: 'center',
     padding: 24,
@@ -80,16 +80,16 @@ const styles = StyleSheet.create({
   title: {
     fontSize: 28,
     fontWeight: '700',
-    color: '#2B1B12',
+    color: '#2A1D14',
   },
   nativeTitle: {
     fontSize: 22,
     fontWeight: '600',
-    color: '#A63A1E',
+    color: '#D1381F',
   },
   tagline: {
     fontSize: 15,
-    color: '#5B463B',
+    color: '#6B5547',
     lineHeight: 22,
   },
   statusBox: {
@@ -102,7 +102,7 @@ const styles = StyleSheet.create({
   statusLabel: {
     fontSize: 14,
     fontWeight: '600',
-    color: '#2B1B12',
+    color: '#2A1D14',
   },
   meta: {
     fontSize: 12,
@@ -115,7 +115,7 @@ const styles = StyleSheet.create({
   },
   button: {
     marginTop: 8,
-    backgroundColor: '#A63A1E',
+    backgroundColor: '#D1381F',
     borderRadius: 10,
     paddingVertical: 12,
     alignItems: 'center',

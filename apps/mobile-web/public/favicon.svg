@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" fill="none">
+  <rect width="120" height="120" rx="28" fill="#D1381F"/>
+  <!-- Steam wisps -->
+  <path d="M45 30 C42 25, 48 21, 45 16" stroke="#FFFFFF" stroke-width="4.2" stroke-linecap="round"/>
+  <path d="M60 29 C57 24, 63 20, 60 15" stroke="#FFFFFF" stroke-width="4.2" stroke-linecap="round"/>
+  <path d="M75 30 C72 25, 78 21, 75 16" stroke="#FFFFFF" stroke-width="4.2" stroke-linecap="round"/>
+  <!-- Thali plate -->
+  <circle cx="60" cy="70" r="34" fill="#FFFFFF"/>
+  <circle cx="60" cy="70" r="27" stroke="#F2A900" stroke-width="3.5" fill="none"/>
+  <!-- Katori bowls -->
+  <circle cx="60" cy="56" r="8.5" fill="#F2A900"/>
+  <circle cx="48" cy="77" r="8.5" fill="#2F7D4B"/>
+  <circle cx="72" cy="77" r="8.5" fill="#9E2813"/>
+</svg>

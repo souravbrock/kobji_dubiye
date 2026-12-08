@@ -96,7 +96,7 @@ export default function ForgotPasswordScreen() {
 const styles = StyleSheet.create({
   safe: {
     flex: 1,
-    backgroundColor: '#FFF8F1',
+    backgroundColor: '#FFF8EC',
     justifyContent: 'center',
     alignItems: 'center',
     padding: 20,
@@ -111,7 +111,7 @@ const styles = StyleSheet.create({
     borderColor: '#EADFD5',
     gap: 12,
   },
-  title: { fontSize: 22, fontWeight: '700', color: '#2B1B12' },
+  title: { fontSize: 22, fontWeight: '700', color: '#2A1D14' },
   input: {
     borderWidth: 1,
     borderColor: '#D6C8BC',
@@ -121,7 +121,7 @@ const styles = StyleSheet.create({
     fontSize: 15,
   },
   button: {
-    backgroundColor: '#A63A1E',
+    backgroundColor: '#D1381F',
     borderRadius: 10,
     minHeight: 48,
     alignItems: 'center',
@@ -138,7 +138,7 @@ const styles = StyleSheet.create({
   },
   info: {
     backgroundColor: '#ECFDF3',
-    color: '#027A48',
+    color: '#2F7D4B',
     padding: 10,
     borderRadius: 8,
     fontSize: 13,

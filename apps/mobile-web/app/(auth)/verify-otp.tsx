@@ -74,7 +74,7 @@ export default function VerifyOtpScreen() {
 const styles = StyleSheet.create({
   safe: {
     flex: 1,
-    backgroundColor: '#FFF8F1',
+    backgroundColor: '#FFF8EC',
     justifyContent: 'center',
     alignItems: 'center',
     padding: 20,
@@ -89,9 +89,9 @@ const styles = StyleSheet.create({
     borderColor: '#EADFD5',
     gap: 12,
   },
-  title: { fontSize: 22, fontWeight: '700', color: '#2B1B12' },
-  subtitle: { fontSize: 14, color: '#5B463B' },
-  email: { fontSize: 14, fontWeight: '600', color: '#A63A1E' },
+  title: { fontSize: 22, fontWeight: '700', color: '#2A1D14' },
+  subtitle: { fontSize: 14, color: '#6B5547' },
+  email: { fontSize: 14, fontWeight: '600', color: '#D1381F' },
   input: {
     borderWidth: 1,
     borderColor: '#D6C8BC',
@@ -103,7 +103,7 @@ const styles = StyleSheet.create({
     textAlign: 'center',
   },
   button: {
-    backgroundColor: '#A63A1E',
+    backgroundColor: '#D1381F',
     borderRadius: 10,
     minHeight: 48,
     alignItems: 'center',

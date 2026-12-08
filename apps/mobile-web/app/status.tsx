@@ -61,7 +61,7 @@ export default function AccountStatusScreen() {
 const styles = StyleSheet.create({
   safe: {
     flex: 1,
-    backgroundColor: '#FFF8F1',
+    backgroundColor: '#FFF8EC',
     justifyContent: 'center',
     alignItems: 'center',
     padding: 20,
@@ -76,7 +76,7 @@ const styles = StyleSheet.create({
     borderColor: '#EADFD5',
     gap: 12,
   },
-  title: { fontSize: 22, fontWeight: '700', color: '#2B1B12' },
+  title: { fontSize: 22, fontWeight: '700', color: '#2A1D14' },
   badge: {
     alignSelf: 'flex-start',
     backgroundColor: '#FEF0C7',
@@ -87,10 +87,10 @@ const styles = StyleSheet.create({
     borderRadius: 12,
     fontSize: 12,
   },
-  body: { fontSize: 15, color: '#5B463B', lineHeight: 22 },
+  body: { fontSize: 15, color: '#6B5547', lineHeight: 22 },
   reason: { fontSize: 13, color: '#B42318', fontWeight: '600' },
   button: {
-    backgroundColor: '#A63A1E',
+    backgroundColor: '#D1381F',
     borderRadius: 10,
     minHeight: 48,
     alignItems: 'center',
@@ -99,11 +99,11 @@ const styles = StyleSheet.create({
   buttonText: { color: '#FFFFFF', fontSize: 15, fontWeight: '600' },
   secondaryButton: {
     borderWidth: 1,
-    borderColor: '#A63A1E',
+    borderColor: '#D1381F',
     borderRadius: 10,
     minHeight: 44,
     alignItems: 'center',
     justifyContent: 'center',
   },
-  secondaryText: { color: '#A63A1E', fontSize: 14, fontWeight: '600' },
+  secondaryText: { color: '#D1381F', fontSize: 14, fontWeight: '600' },
 });

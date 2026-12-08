@@ -17,8 +17,10 @@ import {
   sendSignupOtpSchema,
 } from '@kobji/shared';
 import { useAuth } from '../../src/context/AuthContext';
+import { BrandLogo } from '../../src/components/BrandLogo';
 import { MapPicker, PickedLocation } from '../../src/components/MapPicker';
 import { loginWithPassword, sendSignupOtp } from '../../src/lib/auth-api';
+import { colors, typography } from '../../src/theme/tokens';
 
 export default function AuthEntryScreen() {
   const router = useRouter();
@@ -107,8 +109,7 @@ export default function AuthEntryScreen() {
     <SafeAreaView style={styles.safe}>
       <ScrollView contentContainerStyle={styles.scroll}>
         <View style={styles.card}>
-          <Text style={styles.brand}>{en.brand.name}</Text>
-          <Text style={styles.nativeBrand}>{en.brand.nativeName}</Text>
+          <BrandLogo showTagline size="lg" />
           <Text style={styles.heading}>
             {mode === 'login' ? en.auth.loginTitle : en.auth.signupTitle}
           </Text>
@@ -255,31 +256,42 @@ export default function AuthEntryScreen() {
 }
 
 const styles = StyleSheet.create({
-  safe: { flex: 1, backgroundColor: '#FFF8F1' },
+  safe: { flex: 1, backgroundColor: colors.background },
   scroll: { flexGrow: 1, justifyContent: 'center', padding: 20, alignItems: 'center' },
   card: {
     width: '100%',
     maxWidth: 480,
-    backgroundColor: '#FFFFFF',
+    backgroundColor: colors.surface,
     borderRadius: 16,
     padding: 24,
     borderWidth: 1,
-    borderColor: '#EADFD5',
+    borderColor: colors.border,
     gap: 10,
   },
-  brand: { fontSize: 26, fontWeight: '700', color: '#2B1B12' },
-  nativeBrand: { fontSize: 18, fontWeight: '600', color: '#A63A1E' },
-  heading: { fontSize: 20, fontWeight: '600', color: '#2B1B12', marginTop: 4 },
+  heading: {
+    fontSize: 20,
+    fontWeight: '700',
+    color: colors.textPrimary,
+    fontFamily: typography.fontFamily.heading,
+    marginTop: 8,
+  },
   form: { gap: 10, marginTop: 8 },
-  label: { fontSize: 13, fontWeight: '600', color: '#4A382E' },
+  label: {
+    fontSize: 13,
+    fontWeight: '600',
+    color: colors.textSecondary,
+    fontFamily: typography.fontFamily.sans,
+  },
   input: {
     borderWidth: 1,
-    borderColor: '#D6C8BC',
+    borderColor: colors.borderStrong,
     borderRadius: 10,
     paddingHorizontal: 12,
     paddingVertical: 10,
     fontSize: 15,
     backgroundColor: '#FFFDFB',
+    color: colors.textPrimary,
+    fontFamily: typography.fontFamily.sans,
   },
   row: { flexDirection: 'row', gap: 10 },
   half: { flex: 1, gap: 6 },
@@ -289,32 +301,43 @@ const styles = StyleSheet.create({
     paddingVertical: 8,
     borderRadius: 20,
     borderWidth: 1,
-    borderColor: '#D6C8BC',
-    backgroundColor: '#FAF4EE',
+    borderColor: colors.borderStrong,
+    backgroundColor: colors.surfaceMuted,
   },
-  roleChipActive: { backgroundColor: '#A63A1E', borderColor: '#A63A1E' },
-  roleText: { fontSize: 12, fontWeight: '600', color: '#4A382E' },
-  roleTextActive: { color: '#FFFFFF' },
+  roleChipActive: { backgroundColor: colors.primary, borderColor: colors.primary },
+  roleText: { fontSize: 12, fontWeight: '600', color: colors.textSecondary },
+  roleTextActive: { color: colors.textInverse },
   button: {
     marginTop: 8,
-    backgroundColor: '#A63A1E',
+    backgroundColor: colors.primary,
     borderRadius: 10,
     minHeight: 48,
     alignItems: 'center',
     justifyContent: 'center',
   },
   buttonDisabled: { opacity: 0.45 },
-  buttonText: { color: '#FFFFFF', fontSize: 15, fontWeight: '600' },
+  buttonText: {
+    color: colors.textInverse,
+    fontSize: 15,
+    fontWeight: '700',
+    fontFamily: typography.fontFamily.heading,
+  },
   error: {
-    backgroundColor: '#FEF3F2',
-    color: '#B42318',
+    backgroundColor: colors.dangerBg,
+    color: colors.danger,
     padding: 10,
     borderRadius: 8,
     fontSize: 13,
   },
-  link: { color: '#A63A1E', fontSize: 14, fontWeight: '600', textAlign: 'right', marginTop: 4 },
+  link: {
+    color: colors.primary,
+    fontSize: 14,
+    fontWeight: '600',
+    textAlign: 'right',
+    marginTop: 4,
+  },
   switchLink: {
-    color: '#A63A1E',
+    color: colors.primary,
     fontSize: 14,
     fontWeight: '600',
     textAlign: 'center',

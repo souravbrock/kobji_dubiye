@@ -2,7 +2,7 @@ export const en = {
   brand: {
     name: 'Kobji Dubiye',
     nativeName: 'কব্জি ডুবিয়ে',
-    tagline: 'Home-cooked meals, daily tiffins & event catering in New Town',
+    tagline: 'Eat like you mean it.',
   },
   common: {
     loading: 'Loading...',

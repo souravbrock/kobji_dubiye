@@ -1,5 +1,5 @@
 import { ActivityIndicator, Pressable, StyleSheet, Text, ViewStyle } from 'react-native';
-import { colors, radii } from '../../theme/tokens';
+import { colors, radii, typography } from '../../theme/tokens';
 
 export type ButtonVariant = 'primary' | 'secondary' | 'outline' | 'danger' | 'ghost';
 
@@ -71,6 +71,11 @@ const styles = StyleSheet.create({
   danger: { backgroundColor: colors.danger },
   ghost: { backgroundColor: 'transparent' },
   disabled: { opacity: 0.45 },
-  text: { color: colors.textInverse, fontSize: 15, fontWeight: '600' },
+  text: {
+    color: colors.textInverse,
+    fontSize: 15,
+    fontWeight: '700',
+    fontFamily: typography.fontFamily.heading,
+  },
   textDark: { color: colors.primary },
 });

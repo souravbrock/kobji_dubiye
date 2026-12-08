@@ -61,7 +61,7 @@ export default function SetPasswordScreen() {
 const styles = StyleSheet.create({
   safe: {
     flex: 1,
-    backgroundColor: '#FFF8F1',
+    backgroundColor: '#FFF8EC',
     justifyContent: 'center',
     alignItems: 'center',
     padding: 20,
@@ -76,8 +76,8 @@ const styles = StyleSheet.create({
     borderColor: '#EADFD5',
     gap: 12,
   },
-  title: { fontSize: 22, fontWeight: '700', color: '#2B1B12' },
-  hint: { fontSize: 13, color: '#5B463B', lineHeight: 19 },
+  title: { fontSize: 22, fontWeight: '700', color: '#2A1D14' },
+  hint: { fontSize: 13, color: '#6B5547', lineHeight: 19 },
   input: {
     borderWidth: 1,
     borderColor: '#D6C8BC',
@@ -87,7 +87,7 @@ const styles = StyleSheet.create({
     fontSize: 15,
   },
   button: {
-    backgroundColor: '#A63A1E',
+    backgroundColor: '#D1381F',
     borderRadius: 10,
     minHeight: 48,
     alignItems: 'center',
