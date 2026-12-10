@@ -60,6 +60,10 @@ export function logoutSession(refreshToken: string) {
   return postJson<{ message: string }>('/auth/logout', { refreshToken });
 }
 
+export function refreshSession(refreshToken: string) {
+  return postJson<AuthTokenResponse>('/auth/refresh', { refreshToken });
+}
+
 export async function fetchMe(accessToken: string): Promise<AuthUserSummary> {
   const response = await fetch(`${getApiBaseUrl()}/auth/me`, {
     headers: { Authorization: `Bearer ${accessToken}` },

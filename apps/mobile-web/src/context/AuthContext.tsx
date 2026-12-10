@@ -1,6 +1,6 @@
 import React, { createContext, useCallback, useContext, useEffect, useState } from 'react';
 import { AuthTokenResponse, AuthUserSummary } from '@kobji/shared';
-import { fetchMe, logoutSession } from '../lib/auth-api';
+import { fetchMe, logoutSession, refreshSession } from '../lib/auth-api';
 
 interface AuthState {
   user: AuthUserSummary | null;
@@ -76,13 +76,51 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
   const [isLoading, setIsLoading] = useState(true);
 
   useEffect(() => {
-    const stored = readStoredSession();
-    if (stored) {
-      setUser(stored.user);
-      setAccessToken(stored.accessToken);
-      setRefreshToken(stored.refreshToken);
-    }
-    setIsLoading(false);
+    let active = true;
+    const bootstrapSession = async () => {
+      const stored = readStoredSession();
+      if (!stored) {
+        if (active) setIsLoading(false);
+        return;
+      }
+      try {
+        const freshUser = await fetchMe(stored.accessToken);
+        if (!active) return;
+        setUser(freshUser);
+        setAccessToken(stored.accessToken);
+        setRefreshToken(stored.refreshToken);
+        writeStoredSession({
+          accessToken: stored.accessToken,
+          refreshToken: stored.refreshToken,
+          user: freshUser,
+        });
+      } catch {
+        try {
+          const refreshed = await refreshSession(stored.refreshToken);
+          if (!active) return;
+          setUser(refreshed.user);
+          setAccessToken(refreshed.accessToken);
+          setRefreshToken(refreshed.refreshToken);
+          writeStoredSession({
+            accessToken: refreshed.accessToken,
+            refreshToken: refreshed.refreshToken,
+            user: refreshed.user,
+          });
+        } catch {
+          if (!active) return;
+          setUser(null);
+          setAccessToken(null);
+          setRefreshToken(null);
+          writeStoredSession(null);
+        }
+      } finally {
+        if (active) setIsLoading(false);
+      }
+    };
+    void bootstrapSession();
+    return () => {
+      active = false;
+    };
   }, []);
 
   const setSession = useCallback((tokens: AuthTokenResponse) => {
